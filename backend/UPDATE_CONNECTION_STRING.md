@@ -1,8 +1,8 @@
 # How to Get Your MongoDB Cluster URL
 
-## Your Credentials (Already Added)
-- **Username**: `alizaaiter_db_user`
-- **Password**: `As.0259`
+## Your Credentials (keep them in backend/.env only)
+- **Username**: `<your database username>`
+- **Password**: `<your database password>`
 
 ## Step-by-Step: Get Your Cluster URL
 
@@ -17,7 +17,7 @@
 4. Select **"Node.js"** as driver
 5. You'll see a connection string like:
    ```
-   mongodb+srv://alizaaiter_db_user:<password>@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority
+   mongodb+srv://<username>:<password>@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority
    ```
 
 ### Step 3: Extract the Cluster URL
@@ -29,13 +29,13 @@ From the connection string above, copy the part between `@` and `/?`:
 1. Open `backend/.env`
 2. Find the line:
    ```env
-   MONGODB_URI=mongodb+srv://alizaaiter_db_user:As.0259@CLUSTER_URL/decidish?retryWrites=true&w=majority
+   MONGODB_URI=mongodb+srv://<username>:<password>@CLUSTER_URL/decidish?retryWrites=true&w=majority
    ```
 3. Replace `CLUSTER_URL` with your actual cluster URL
 
 **Final example:**
 ```env
-MONGODB_URI=mongodb+srv://alizaaiter_db_user:As.0259@cluster0.abc123.mongodb.net/decidish?retryWrites=true&w=majority
+MONGODB_URI=mongodb+srv://<username>:<password>@cluster0.abc123.mongodb.net/decidish?retryWrites=true&w=majority
 ```
 
 ### Step 5: Test Connection
@@ -55,10 +55,10 @@ Server is running on port 3000
 
 ## Quick Alternative: Copy Full Connection String
 
-If you prefer, you can copy the entire connection string from MongoDB Atlas and just replace `<password>` with `As.0259`:
+If you prefer, you can copy the entire connection string from MongoDB Atlas and just replace `<password>` with `<your database password>`:
 
 1. Copy the connection string from MongoDB Atlas
-2. Replace `<password>` with `As.0259`
+2. Replace `<password>` with `<your database password>`
 3. Add `/decidish` before the `?` to specify the database name
 4. Paste it into `.env` as `MONGODB_URI=...`
 

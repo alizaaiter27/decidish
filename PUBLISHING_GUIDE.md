@@ -59,7 +59,7 @@ All persistent data is stored in MongoDB:
    ```env
    NODE_ENV=production
    MONGODB_URI=mongodb+srv://username:password@production-cluster.mongodb.net/decidish
-   JWT_SECRET=your-very-secure-random-secret-key-min-32-characters
+   JWT_SECRET=<random-secret-see-backend/env.example>
    JWT_EXPIRE=7d
    PORT=3000
    ```
@@ -72,7 +72,7 @@ Choose one of these options:
 cd backend
 heroku create decidish-backend
 heroku config:set MONGODB_URI=your-production-uri
-heroku config:set JWT_SECRET=your-secret
+heroku config:set JWT_SECRET=<random-secret-see-backend/env.example>
 heroku config:set NODE_ENV=production
 git push heroku main
 ```

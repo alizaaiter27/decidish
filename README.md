@@ -60,7 +60,7 @@ Create a `.env` file inside `backend/`:
 PORT=3000
 NODE_ENV=development
 MONGODB_URI=mongodb://localhost:27017/decidish
-JWT_SECRET=replace-with-a-secure-secret
+JWT_SECRET=<random-secret-see-backend/env.example>
 JWT_EXPIRE=7d
 ```
 

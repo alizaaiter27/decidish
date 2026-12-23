@@ -24,27 +24,27 @@ This means you need to replace `CLUSTER_URL` in your `.env` file with your actua
 4. Select version **"4.1 or later"**
 5. You'll see a connection string that looks like:
    ```
-   mongodb+srv://alizaaiter_db_user:<password>@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority
+   mongodb+srv://<username>:<password>@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority
    ```
 
 ### Step 4: Extract the Cluster URL
 From the connection string, copy the part between `@` and `/?`:
 
 **Example:**
-- Connection string: `mongodb+srv://alizaaiter_db_user:<password>@cluster0.abc123.mongodb.net/?retryWrites=true&w=majority`
+- Connection string: `mongodb+srv://<username>:<password>@cluster0.abc123.mongodb.net/?retryWrites=true&w=majority`
 - Cluster URL: `cluster0.abc123.mongodb.net`
 
 ### Step 5: Update Your .env File
 1. Open `backend/.env` in a text editor
 2. Find this line:
    ```env
-   MONGODB_URI=mongodb+srv://alizaaiter_db_user:As.0259@CLUSTER_URL/decidish?retryWrites=true&w=majority
+   MONGODB_URI=mongodb+srv://<username>:<password>@CLUSTER_URL/decidish?retryWrites=true&w=majority
    ```
 3. Replace `CLUSTER_URL` with your actual cluster URL
 
 **Example result:**
 ```env
-MONGODB_URI=mongodb+srv://alizaaiter_db_user:As.0259@cluster0.abc123.mongodb.net/decidish?retryWrites=true&w=majority
+MONGODB_URI=mongodb+srv://<username>:<password>@cluster0.abc123.mongodb.net/decidish?retryWrites=true&w=majority
 ```
 
 ### Step 6: Save and Restart
@@ -58,7 +58,7 @@ MONGODB_URI=mongodb+srv://alizaaiter_db_user:As.0259@cluster0.abc123.mongodb.net
 
 Alternatively, you can:
 1. Copy the entire connection string from MongoDB Atlas
-2. Replace `<password>` with `As.0259`
+2. Replace `<password>` with `<your database password>`
 3. Add `/decidish` before the `?` to specify the database name
 4. Paste it into `.env` as `MONGODB_URI=...`
 
