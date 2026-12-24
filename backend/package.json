@@ -11,7 +11,7 @@
     "import:spoonacular": "node scripts/importSpoonacular.js",
     "import:open-cookbook": "node scripts/importOpenCookbook.js",
     "meals:counts": "node scripts/mealCounts.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test test/*.test.js"
   },
   "keywords": [
     "express",

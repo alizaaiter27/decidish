@@ -48,7 +48,7 @@ cp .env.example .env
 PORT=3000
 NODE_ENV=development
 MONGODB_URI=mongodb://localhost:27017/decidish
-JWT_SECRET=your-super-secret-jwt-key-change-this-in-production
+JWT_SECRET=<random-secret-see-backend/env.example>
 JWT_EXPIRE=7d
 ```
 

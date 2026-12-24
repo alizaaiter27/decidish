@@ -1,5 +1,8 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
+const { readJwtSecret } = require('../config/jwt');
+
+const JWT_SECRET = readJwtSecret();
 
 // Protect routes - verify JWT token
 exports.protect = async (req, res, next) => {
@@ -20,7 +23,7 @@ exports.protect = async (req, res, next) => {
 
     try {
       // Verify token
-      const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your-secret-key');
+      const decoded = jwt.verify(token, JWT_SECRET);
 
       // Get user from token
       req.user = await User.findById(decoded.id).select('-password');
@@ -58,7 +61,7 @@ exports.optionalAuth = async (req, res, next) => {
       return next();
     }
     try {
-      const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your-secret-key');
+      const decoded = jwt.verify(token, JWT_SECRET);
       const user = await User.findById(decoded.id).select('-password');
       if (user) {
         req.user = user;
