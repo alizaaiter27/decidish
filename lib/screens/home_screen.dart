@@ -76,15 +76,8 @@ class _HomeScreenState extends State<HomeScreen>
   Future<void> _loadRankedMeals() async {
     setState(() => _isLoadingData = true);
     try {
-      List<MealModel> meals = [];
-      try {
-        meals = await MealApiService.getPersonalizedMeals();
-      } catch (_) {
-        meals = await MealApiService.getMeals();
-      }
-      if (meals.isEmpty) {
-        meals = await MealApiService.getMeals();
-      }
+      // Never fall back to the full library here: it ignores the user's allergies.
+      final meals = await MealApiService.getPersonalizedMeals();
       if (mounted) {
         setState(() {
           _rankedMeals = meals.take(10).toList();

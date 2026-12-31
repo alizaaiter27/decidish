@@ -136,6 +136,13 @@ curl -X GET http://localhost:3000/api/recommendations \
   -H "Authorization: Bearer <your-token>"
 ```
 
+## Allergies
+
+Recommendations, the home list, the feed, the survey and the pantry search leave out meals that
+mention something the user is allergic to (`services/allergyFilter.js`). It works on words in the
+recipe, in English and Turkish, so it is a filter and not a guarantee. The full meal list and
+search are not filtered.
+
 ## Database Models
 
 ### User

@@ -60,8 +60,8 @@ class AppStrings {
       : 'Only cuisines that exist on meals in your library appear here. Leave empty to include all.';
   String get allergies => _isTurkish ? 'Alerjiler' : 'Allergies';
   String get allergyHelp => _isTurkish
-      ? 'Arayıp seçmek için alana dokunun. Bunu önerileri yönlendirmek için kullanırız - şiddetli alerjiniz varsa malzemeleri her zaman doğrulayın.'
-      : 'Tap the field to search and select. We use this to steer recommendations — always confirm ingredients if you have a severe allergy.';
+      ? 'Arayıp seçmek için alana dokunun. Tariflerinde bunların geçtiği yemekleri önermeyiz; yemek kütüphanesi ise tüm yemekleri gösterir. Bir tarif eksik olabilir, bu yüzden malzemeleri her zaman kontrol edin.'
+      : 'Tap the field to search and select. We do not suggest meals whose recipe mentions these; the meal library still shows every meal. A recipe can be incomplete, so always check the ingredients.';
   String get ingredientsToAvoid =>
       _isTurkish ? 'Kaçınılacak malzemeler' : 'Ingredients to avoid';
   String get ingredientsToAvoidHelp => _isTurkish

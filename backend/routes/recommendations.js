@@ -13,12 +13,22 @@ const {
   hasPreferredCuisines,
   pickRandomizedTopFromSorted,
 } = require('../services/preferenceUtils');
+const { buildAllergyGuard } = require('../services/allergyFilter');
 const { getMealContentLang, resolveDocOrPlain } = require('../utils/mealLocale');
 const { subsampleArray, DEFAULT_MAX_CANDIDATES } = require('../services/mealCandidatePool');
 
 const router = express.Router();
 
 router.use(protect);
+
+function noMealMessage(user, lang) {
+  if (hasPreferredCuisines(user.preferences?.preferredCuisines)) {
+    return lang === 'tr'
+      ? 'Tercihlerinize ve alerjilerinize uyan yemek yok. Daha fazla mutfak eklemeyi deneyin.'
+      : 'No meals fit your preferences and allergies. Try adding more cuisines.';
+  }
+  return lang === 'tr' ? 'Uygun yemek bulunamadı.' : 'No meals available';
+}
 
 // @route   GET /api/recommendations
 // @desc    Best meal for this user using compatibility score (prefs + taste + similarity + popularity)
@@ -100,29 +110,31 @@ router.get('/', async (req, res) => {
     }
 
     const cuisineFilter = buildCuisineQueryFilter(user.preferences?.preferredCuisines);
-    const withCuisine = (q) => mergeWithCuisineFilter(q, cuisineFilter);
+    const withoutAllergens = await buildAllergyGuard(user.preferences?.allergies);
+    // Every query below goes through this, so no fallback can bring back an unsafe meal.
+    const forUser = (q) => withoutAllergens(mergeWithCuisineFilter(q, cuisineFilter));
 
-    let meals = await Meal.find(withCuisine(query));
+    let meals = await Meal.find(forUser(query));
 
     if (meals.length === 0) {
       const relaxedQuery1 = { ...query };
       delete relaxedQuery1._id;
       delete relaxedQuery1.mealType;
-      meals = await Meal.find(withCuisine(relaxedQuery1));
+      meals = await Meal.find(forUser(relaxedQuery1));
     }
 
     if (meals.length === 0) {
       const relaxedQuery2 = { ...query };
       delete relaxedQuery2._id;
       delete relaxedQuery2.cookingMethod;
-      meals = await Meal.find(withCuisine(relaxedQuery2));
+      meals = await Meal.find(forUser(relaxedQuery2));
     }
 
     if (meals.length === 0) {
       const relaxedQuery3 = { ...query };
       delete relaxedQuery3._id;
       delete relaxedQuery3.difficulty;
-      meals = await Meal.find(withCuisine(relaxedQuery3));
+      meals = await Meal.find(forUser(relaxedQuery3));
     }
 
     if (meals.length === 0) {
@@ -138,7 +150,7 @@ router.get('/', async (req, res) => {
       if (recentMealIds.length > 0) {
         relaxedQuery4._id = { $nin: recentMealIds };
       }
-      meals = await Meal.find(withCuisine(relaxedQuery4));
+      meals = await Meal.find(forUser(relaxedQuery4));
     }
 
     if (meals.length === 0) {
@@ -146,11 +158,11 @@ router.get('/', async (req, res) => {
       if (recentMealIds.length > 0) {
         finalQuery._id = { $nin: recentMealIds };
       }
-      meals = await Meal.find(withCuisine(finalQuery));
+      meals = await Meal.find(forUser(finalQuery));
     }
 
     if (meals.length === 0) {
-      meals = await Meal.find(withCuisine({}));
+      meals = await Meal.find(forUser({}));
     }
 
     meals = subsampleArray(meals, DEFAULT_MAX_CANDIDATES);
@@ -180,7 +192,7 @@ router.get('/', async (req, res) => {
     if (!recommendedMeal) {
       return res.status(404).json({
         success: false,
-        message: 'No meals available',
+        message: noMealMessage(user, lang),
       });
     }
 

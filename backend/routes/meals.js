@@ -18,6 +18,7 @@ const {
   hasPreferredCuisines,
   pickRandomizedTopFromSorted,
 } = require('../services/preferenceUtils');
+const { buildAllergyGuard } = require('../services/allergyFilter');
 const { findMealsForScoring } = require('../services/mealCandidatePool');
 const {
   getMealContentLang,
@@ -100,7 +101,13 @@ router.get('/personalized', protect, async (req, res) => {
           ? parts[0]
           : { $and: parts };
 
-    const meals = await findMealsForScoring(query, 320);
+    const withoutAllergens = await buildAllergyGuard(user.preferences?.allergies);
+    let meals = await findMealsForScoring(withoutAllergens(query), 320);
+
+    // Nothing from the favourite cuisines: offer the others instead of an empty home screen.
+    if (meals.length === 0 && !dietType && !cuisine && !searchFilter && parts.length > 0) {
+      meals = await findMealsForScoring(withoutAllergens({}), 320);
+    }
 
     if (meals.length === 0) {
       return res.json({
@@ -218,7 +225,8 @@ router.post(
 
       const user = await User.findById(req.user.id);
       const cuisineFilter = buildCuisineQueryFilter(user?.preferences?.preferredCuisines);
-      const mealQuery = mergeWithCuisineFilter({}, cuisineFilter);
+      const withoutAllergens = await buildAllergyGuard(user?.preferences?.allergies);
+      const mealQuery = withoutAllergens(mergeWithCuisineFilter({}, cuisineFilter));
 
       const lang = getMealContentLang(req);
       const meals = await Meal.find(mealQuery).sort({ createdAt: -1 });

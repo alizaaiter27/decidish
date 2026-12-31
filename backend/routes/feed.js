@@ -18,6 +18,7 @@ const {
   pickRandomizedTopFromSorted,
 } = require('../services/preferenceUtils');
 const { getMealContentLang, resolveMealPlain } = require('../utils/mealLocale');
+const { buildAllergyGuard } = require('../services/allergyFilter');
 const { findMealsForScoring } = require('../services/mealCandidatePool');
 
 const router = express.Router();
@@ -82,11 +83,13 @@ router.get('/', async (req, res) => {
 
     const cuisineFilter = buildCuisineQueryFilter(user.preferences?.preferredCuisines);
 
+    const withoutAllergens = await buildAllergyGuard(user.preferences?.allergies);
+
     let mealQuery = {};
     if (maxBudget != null && maxBudget > 0) {
       mealQuery.estimatedCost = { $lte: maxBudget };
     }
-    mealQuery = mergeWithCuisineFilter(mealQuery, cuisineFilter);
+    mealQuery = withoutAllergens(mergeWithCuisineFilter(mealQuery, cuisineFilter));
 
     const allMeals = await findMealsForScoring(mealQuery, 320);
     const mealIds = allMeals.map((m) => m._id);
@@ -128,6 +131,7 @@ router.get('/', async (req, res) => {
     );
 
     const trendingAgg = await Favorite.aggregate([
+      { $match: { meal: { $nin: withoutAllergens.unsafeIds } } },
       { $group: { _id: '$meal', count: { $sum: 1 } } },
       { $sort: { count: -1 } },
       { $limit: 12 },
@@ -138,7 +142,9 @@ router.get('/', async (req, res) => {
 
     const trendingDocs = trendingIds.length
       ? await Meal.find(
-          mergeWithCuisineFilter({ _id: { $in: trendingIds } }, cuisineFilter)
+          withoutAllergens(
+            mergeWithCuisineFilter({ _id: { $in: trendingIds } }, cuisineFilter)
+          )
         )
       : [];
     const trendingOrder = new Map(trendingIds.map((id, i) => [id.toString(), i]));
