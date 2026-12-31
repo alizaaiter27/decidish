@@ -10,6 +10,7 @@ const {
   hasPreferredCuisines,
   pickRandomizedTopFromSorted,
 } = require('./preferenceUtils');
+const { buildAllergyGuard } = require('./allergyFilter');
 const { resolveMealPlain } = require('../utils/mealLocale');
 const { subsampleArray } = require('./mealCandidatePool');
 
@@ -131,7 +132,8 @@ async function getSurveySuggestions(userId, answers, lang = 'en') {
 
   let query = buildSurveyQuery(answers);
   const cuisineFilter = buildCuisineQueryFilter(user.preferences?.preferredCuisines);
-  const findWithPrefs = (q) => mergeWithCuisineFilter(q, cuisineFilter);
+  const withoutAllergens = await buildAllergyGuard(user.preferences?.allergies);
+  const findWithPrefs = (q) => withoutAllergens(mergeWithCuisineFilter(q, cuisineFilter));
 
   let meals = await Meal.find(findWithPrefs(query));
 
