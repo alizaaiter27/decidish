@@ -110,7 +110,6 @@ class AppStrings {
   String greeting(String name) => _isTurkish ? 'Merhaba, $name' : 'Hi, $name';
   String get decideWhatToEat =>
       _isTurkish ? 'Ne yiyeceğine karar ver' : 'Decide what to eat';
-  String get notifications => _isTurkish ? 'Bildirimler' : 'Notifications';
   String get yourRankedMatches =>
       _isTurkish ? 'Sıralı eşleşmelerin' : 'Your ranked matches';
   String get higherPointsBetterFit => _isTurkish
@@ -222,17 +221,12 @@ class AppStrings {
       _isTurkish ? 'Şifreyi değiştir' : 'Change password';
   String get changePasswordSubtitle =>
       _isTurkish ? 'Hesap şifreni güncelle' : 'Update your account password';
-  String get notificationsSubtitle =>
-      _isTurkish ? 'Bildirim ayarlarını yönet' : 'Manage notification settings';
   String get helpAndSupport =>
       _isTurkish ? 'Yardım ve destek' : 'Help & Support';
   String get helpAndSupportSubtitle => _isTurkish
       ? 'Yardım al veya destek ekibiyle iletişime geç'
       : 'Get help or contact support';
   String get about => _isTurkish ? 'Hakkında' : 'About';
-  String get comingSoonNotificationSettings => _isTurkish
-      ? 'Bildirim ayarları yakında gelecek.'
-      : 'Notification settings are coming soon.';
   String get ok => 'OK';
   String get supportEmailText => _isTurkish
       ? 'Destek için support@decidish.com adresine e-posta gönderin.'
@@ -267,15 +261,6 @@ class AppStrings {
   String genericError(String msg) => _isTurkish ? 'Hata: $msg' : 'Error: $msg';
   String get noFavoritesYet =>
       _isTurkish ? 'Henüz favori yok' : 'No favorites yet';
-
-  String get pushNotifications =>
-      _isTurkish ? 'Anlık bildirimler' : 'Push notifications';
-  String get pushNotificationsBody => _isTurkish
-      ? 'DeciDish, izin verdiğinde yemek önerileri, arkadaş etkinliği ve hatırlatmalar için push bildirimleri kullanır.'
-      : 'DeciDish uses push for meal ideas, friend activity, and reminders when you allow them in iOS Settings -> DeciDish -> Notifications.';
-  String get notificationsMorePrefs => _isTurkish
-      ? 'Daha fazla bildirim tercihi (sessiz saatler, kategoriler) buraya sonra eklenebilir.'
-      : 'More notification preferences (quiet hours, categories) can be added here later.';
 
   String get pantryTitle =>
       _isTurkish ? 'Elimdekilerle pişir' : 'Cook with what I have';

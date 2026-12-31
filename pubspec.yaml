@@ -48,8 +48,6 @@ dependencies:
 
   url_launcher: ^6.3.1
 
-  firebase_core: ^3.8.1
-  firebase_messaging: ^15.1.5
   translator: ^1.0.4+1
 
 dev_dependencies:

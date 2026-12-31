@@ -1,8 +1,5 @@
-import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:decidish/services/push_notification_service.dart';
 import 'package:decidish/l10n/app_strings.dart';
 import 'package:decidish/l10n/locale_controller.dart';
 import 'screens/welcome_screen.dart';
@@ -19,21 +16,14 @@ import 'screens/friend_requests_screen.dart';
 import 'screens/chat_screen.dart';
 import 'screens/add_friend_screen.dart';
 import 'screens/friend_posts_screen.dart';
-import 'screens/notifications_screen.dart';
 import 'screens/history_screen.dart';
 import 'utils/app_colors.dart';
 import 'utils/page_transitions.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
   await LocaleController.loadSavedLocale();
-  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
   runApp(const DeciDishApp());
-  // After first frame so iOS can finish registerForRemoteNotifications + APNs handshake.
-  WidgetsBinding.instance.addPostFrameCallback((_) {
-    initFirebaseCloudMessaging();
-  });
 }
 
 class DeciDishApp extends StatelessWidget {
@@ -146,11 +136,6 @@ class DeciDishApp extends StatelessWidget {
               case '/meal_library':
                 return SlidePageRoute(
                   page: const MealLibraryScreen(),
-                  settings: settings,
-                );
-              case '/notifications':
-                return SlidePageRoute(
-                  page: const NotificationsScreen(),
                   settings: settings,
                 );
               case '/history':

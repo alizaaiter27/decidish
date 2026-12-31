@@ -151,18 +151,6 @@ class _HomeScreenState extends State<HomeScreen>
                       ],
                     ),
                   ),
-                  IconButton(
-                    visualDensity: VisualDensity.compact,
-                    icon: const Icon(Icons.notifications_outlined),
-                    color: AppColors.primary,
-                    tooltip: strings.notifications,
-                    onPressed: () {
-                      Navigator.of(
-                        context,
-                        rootNavigator: true,
-                      ).pushNamed('/notifications');
-                    },
-                  ),
                 ],
               ),
             ),

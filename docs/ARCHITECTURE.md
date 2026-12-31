@@ -6,7 +6,6 @@ system:
 - **Mobile client** — Flutter (Dart), iOS + Android.
 - **Backend API** — Node.js + Express, JWT auth, RESTful.
 - **Database** — MongoDB (via Mongoose ODM).
-- **Push notifications** — Firebase Cloud Messaging (FCM).
 - **External recipe sources** — TheMealDB, Spoonacular, Open Cookbook (offline import scripts).
 
 All diagrams use [Mermaid](https://mermaid.js.org/) and render directly in Cursor's
@@ -54,14 +53,12 @@ flowchart TB
     end
 
     db[(MongoDB)]
-    fcm[[Firebase Cloud Messaging]]
     ext[[External Recipe APIs<br/>TheMealDB / Spoonacular / Open Cookbook]]
     importers[Import Scripts<br/>offline jobs]
 
     user --> ui
     http -- HTTPS / JSON<br/>Bearer JWT --> routes
     models -- Mongoose driver --> db
-    client <-. push token / messages .-> fcm
     importers -- fetch recipes --> ext
     importers -- upsert meals --> db
 ```

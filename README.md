@@ -10,14 +10,12 @@ It includes authentication, onboarding-based preference matching, favorites, mea
 - Favorites and meal history tracking
 - Daily streak/check-in experience
 - Social features (friends, feed, posts, chat, friend requests)
-- Push notifications via Firebase Cloud Messaging
 
 ## Tech Stack
 
 ### Mobile App
 
 - Flutter (Dart)
-- Firebase Core + Firebase Messaging
 - `http` for API requests
 - `shared_preferences` for local token/session storage
 
@@ -43,7 +41,6 @@ Install the following before running locally:
 - Node.js and npm
 - MongoDB (local or hosted)
 - Xcode (for iOS simulator) and/or Android Studio (for Android emulator)
-- Firebase project configured for push notifications (optional for basic local API testing)
 
 ## Local Development Setup
 

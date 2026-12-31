@@ -193,29 +193,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             ),
                             _buildSettingItem(
                               context,
-                              Icons.notifications,
-                              strings.notifications,
-                              strings.notificationsSubtitle,
-                              () {
-                                showDialog(
-                                  context: context,
-                                  builder: (context) => AlertDialog(
-                                    title: Text(strings.notifications),
-                                    content: Text(
-                                      strings.comingSoonNotificationSettings,
-                                    ),
-                                    actions: [
-                                      TextButton(
-                                        onPressed: () => Navigator.pop(context),
-                                        child: Text(strings.ok),
-                                      ),
-                                    ],
-                                  ),
-                                );
-                              },
-                            ),
-                            _buildSettingItem(
-                              context,
                               Icons.help_outline,
                               strings.helpAndSupport,
                               strings.helpAndSupportSubtitle,
